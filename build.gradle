@@ -15,30 +15,49 @@ buildscript {
         classpath("net.serenity-bdd:serenity-gradle-plugin:1.9.45")
     }
 }
-
+/*
 tasks.withType(Test) {
     useJUnitPlatform()
 
     testLogging {     // This is for logging and can be removed.
         events("passed", "skipped", "failed")
     }
-}
+}*/
 
 apply plugin: 'java'
 apply plugin: 'idea'
 apply plugin: 'net.serenity-bdd.aggregator'
 
 dependencies {
-    implementation 'org.junit.jupiter:junit-jupiter:5.6.0'
-    testImplementation'net.serenity-bdd:serenity-core:1.9.9'
-    testImplementation 'net.serenity-bdd:serenity-junit:1.1.1'
-    testImplementation 'junit:junit:4.12'
-    testImplementation 'org.assertj:assertj-core:1.7.0'
-    testImplementation 'org.slf4j:slf4j-simple:1.7.25'
-    implementation 'net.serenity-bdd:serenity-core:1.9.9'
-    implementation 'net.serenity-bdd:serenity-junit:1.9.9'
-    implementation 'net.serenity-bdd:serenity-cucumber:1.9.5'
-    implementation group:'net.serenity-bdd', name:'serenity-screenplay-webdriver', version:'2.0.80'
+    def serenityVersion = '4.0.30'
+
+    // Core de Serenity
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+
+    // Integración con Cucumber 7 (Esto elimina la necesidad de cucumber.api)
+    implementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+    // Soporte para Screenplay y JUnit
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+    implementation 'io.github.bonigarcia:webdrivermanager:5.7.0'
+        // Intentamos usar la versión más alta disponible (v121+)
+        // para que Selenium tenga una base cercana a tu v147
+    implementation 'org.seleniumhq.selenium:selenium-devtools-v122:4.18.1'
+    testImplementation 'org.junit.vintage:junit-vintage-engine:5.10.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.9'
+
 
 }
-gradle.startParameter.continueOnFailure = true
+test {
+    useJUnitPlatform()
+    // Esto obliga a Gradle a no filtrar nada y buscar en todas las carpetas
+    scanForTestClasses = true
+}
+
+
+
+
+
